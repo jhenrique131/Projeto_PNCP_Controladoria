@@ -68,4 +68,36 @@ ALIASES = {
         "data_resultado": ["dataResultado", "dataInclusao"],
         "situacao_resultado": ["situacaoCompraItemResultadoNome", "situacaoCompraItemResultado", "situacao"],
     },
+}# Colunas sem as quais o arquivo nao pode ser processado.
+OBRIGATORIAS = {
+    "compras": ["numero_controle"],
+    "itens": ["numero_controle", "numero_item"],
+    "resultados": ["numero_controle", "numero_item", "ni_fornecedor"],
 }
+
+# ---------------------------------------------------------------------------
+# Regras de negocio (ajustaveis)
+# ---------------------------------------------------------------------------
+# Trechos (sem acento, minusculos) que invalidam um resultado/item.
+STATUS_INVALIDOS = ["cancel", "anulad", "revogad", "desert", "fracassad"]
+
+# Faixas de valor total (R$) para o perfil de gasto: limite superior -> rotulo.
+FAIXAS_PERFIL = [
+    (10_000, "BAIXO"),
+    (100_000, "MEDIO"),
+    (1_000_000, "ALTO"),
+    (float("inf"), "MUITO_ALTO"),
+]
+
+# Tolerancia para considerar divergente o valor total informado vs. calculado.
+TOLERANCIA_DIVERGENCIA = 0.01  # 1 %
+
+# Modalidades padrao do PNCP (para completar id a partir do nome).
+MODALIDADES_PNCP = {
+    1: "LEILAO ELETRONICO", 2: "DIALOGO COMPETITIVO", 3: "CONCURSO",
+    4: "CONCORRENCIA ELETRONICA", 5: "CONCORRENCIA PRESENCIAL",
+    6: "PREGAO ELETRONICO", 7: "PREGAO PRESENCIAL", 8: "DISPENSA",
+    9: "INEXIGIBILIDADE", 10: "MANIFESTACAO DE INTERESSE",
+    11: "PRE-QUALIFICACAO", 12: "CREDENCIAMENTO", 13: "LEILAO PRESENCIAL",
+}
+
