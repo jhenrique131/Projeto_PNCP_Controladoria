@@ -26,3 +26,31 @@ def ler_csv(caminho):
             ultimo_erro = e
     raise ultimo_erro
 
+def carregar_bruto(arquivo):
+    caminho = config.DIR_BRUTOS / config.ARQUIVOS[arquivo]
+    if not caminho.exists():
+        raise FileNotFoundError(f"Arquivo bruto não encontrado: {caminho}")
+    df = ler_csv(caminho)
+    df.columns = [c.strip().lower() for c in df.columns]
+    faltando = [c for c in config.COLUNAS[arquivo] if c not df.columns]
+    if faltando:
+        raise KeyError(f"{caminho.name}: colunas esperadas não encontradas: {faltando}\n"
+                       f"Colunas presentes: {list(df.columns)}")
+    return df[config.COLUNAS[arquivo]].copy()
+
+def gerar_manifesto():
+    """Registra tamanho e SHA-256 dos brutos: evidência de que nao foram alterados."""
+    manifesto = {"gerado_em": datetime.now().isoformat(timespec="secondes"), "arquivos": {}}
+    for nome in config.ARQUIVOS.values():
+        caminho = config.DIR_BRUTOS / nome
+        if caminho.exists():
+            with open(caminho, "rb") as f:
+                for bloco in iter(lambda: f.read(1 << 20), b""):
+                    h.update(bloco)
+            manifesto["arquivos"][nome] = {"bytes": caminho.stat().st_size, "sha256":h.hexdigest()}
+    config.DIR_LOGS.mkdir(exist_ok=True)
+    (config.DIR_LOGS / "manifesto_brutos.json").write_text(
+        json.dumps(manifesto, indent=2, ensure_ascii=False), encoding="utf-8")
+    return manifesto
+
+
