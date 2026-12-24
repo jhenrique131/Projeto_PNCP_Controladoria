@@ -11,3 +11,9 @@
 --
 -- ATENCAO: o bloco DROP abaixo recria o modelo do zero (apaga dados existentes).
 -- =============================================================================
+
+DROP TABLE IF EXISTS fato_item_contratado CASCADE;
+DROP TABLE IF EXISTS dim_orgao CASCADE;
+DROP TABLE IF EXISTS dim_fornecedor CASCADE;
+DROP TABLE IF EXISTS dim_modalidade CASCADE;
+DROP TABLE IF EXISTS dim_localidade CASCADE;
