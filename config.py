@@ -27,6 +27,13 @@ def executar_extracao_drive() -> list[Path]:
     """Baixa os CSVs do Google Drive diretamente para DIR_BRUTOS."""
     return baixar_csvs_da_pasta(FOLDER_URL, DIR_BRUTOS)
 
+if __name__ == "__main__":
+    arquivos_csv = executar_extracao_drive()
+    print(f"\nTotal de CSVs capturados em {DIR_BRUTOS}: {len(arquivos_csv)}")
+    for arquivo in arquivos_csv:
+        print(f" - {arquivo.name}")
+
+
 # Colunas esperadas em cada CSV bruto (nomes reais do PNCP/atividade).
 COLUNAS = {
     "compras": [
